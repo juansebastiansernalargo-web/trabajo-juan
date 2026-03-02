@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Juan Sebastián Serna Largo</title>
+    <link rel="stylesheet" href="portafolio.css">
+</head>
+
+<body>
+
+<header id="header">
+    <nav>
+        <h2 class="logo">Mi portafolio</h2>
+        <ul>
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="hero">
+    <div class="hero-content">
+        <img src="WhatsApp Image 2026-02-19 at 4.32.12 PM.jpeg" alt="Foto de Juan Sebastián">
+        <h1>Juan Sebastián Serna Largo</h1>
+        <h2>Desarrollador de Software en Formación</h2>
+        <p>Estudiante ADSO - SENA</p>
+        <a href="#contacto" class="btn">Contáctame</a>
+    </div>
+</section>
+
+<section id="sobre-mi">
+    <div class="container">
+        <h2>Sobre Mí</h2>
+        <p>
+            Soy aprendiz del programa ADSO del SENA, Me gusta cada dia aprender cosas nuevas e innovadoras,Me caracterizo por ser responsable, disciplinado y comprometido con el aprendizaje continuo. Disfruto trabajar en equipo y enfrentar nuevos retos que me permitan fortalecer mis habilidades técnicas y personales.
+        </p>
+
+        <h3>Habilidades</h3>
+        <ul class="habilidades">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Java</li>
+            <li>Base de Datos</li>
+            <li>MySQL</li>
+        </ul>
+    </div>
+</section>
+
+<section id="proyectos">
+    <div class="container">
+        <h2>Mis Proyectos</h2>
+
+        <div class="proyectos-grid">
+
+            <div class="proyecto-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHm7VlGzVFeiWOTMk7vsoxWr7Pp7rrv9dQ9w&s" alt="Proyecto 1">
+                <h3>Sistema de Gestión</h3>
+                <p>Aplicación web para gestionar inventarios con base de datos.</p>
+                <p><strong>Tecnologías:</strong> HTML, CSS</p>
+                <a href="#">Ver Proyecto</a>
+            </div>
+
+            <div class="proyecto-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGAHGfyr3_krGzflV2vg8NCG1nm9omEZcAtg&s" alt="Proyecto 2">
+                <h3>Landing Page</h3>
+                <p>Página web responsive para promoción de servicios digitales.</p>
+                <p><strong>Tecnologías:</strong> HTML, CSS</p>
+                <a href="#">Ver Proyecto</a>
+            </div>
+
+            <div class="proyecto-card">
+                <img src="https://static.wixstatic.com/media/110ec7_509ec51612114514a034916e39528505~mv2.png/v1/fill/w_568,h_324,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/110ec7_509ec51612114514a034916e39528505~mv2.png" alt="Proyecto 3">
+                <h3>Blog Personal</h3>
+                <p>Diseño de blog estructurado con secciones dinámicas.</p>
+                <p><strong>Tecnologías:</strong> HTML, CSS</p>
+                <a href="#">Ver Proyecto</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="contacto">
+    <div class="container">
+        <h2>Contacto</h2>
+
+        <form>
+            <input type="text" placeholder="Nombre" required>
+            <input type="email" placeholder="Correo electrónico" required>
+            <textarea rows="5" placeholder="Mensaje" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+
+        <div class="redes">
+            <p>Sígueme en:</p>
+            <a href="#">LinkedIn</a> |
+            <a href="#">GitHub</a> |
+            <a href="#">Instagram</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Juan Sebastián Serna Largo | Portafolio Personal</p>
+</footer>
+<script>
+    // Navbar cambia al hacer scroll
+    window.addEventListener("scroll", function() {
+        const header = document.querySelector("header");
+        header.classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    // Animación de aparición al hacer scroll
+    const sections = document.querySelectorAll("section");
+    const cards = document.querySelectorAll(".proyecto-card");
+
+    function mostrarElementos() {
+        const trigger = window.innerHeight * 0.85;
+
+        sections.forEach(sec => {
+            const top = sec.getBoundingClientRect().top;
+            if (top < trigger) {
+                sec.classList.add("show");
+            }
+        });
+
+        cards.forEach(card => {
+            const top = card.getBoundingClientRect().top;
+            if (top < trigger) {
+                card.classList.add("visible");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", mostrarElementos);
+    mostrarElementos();
+</script>
+</body>
+</html>
